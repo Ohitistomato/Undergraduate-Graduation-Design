@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+
+# Django
+db.sqlite3
+media/feature_*.xlsx
+*.log
+
+# 训练脚本运行时生成的结果表格
+model_training/*.xlsx
+
+# Office 临时文件
+~$*

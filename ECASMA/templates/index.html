@@ -1,0 +1,43 @@
+<!--首页，提供管理系统（https://server_ip:8000/admin）和数据处理的链接（https://server_ip:8000/image_process/）-->
+<!--         document.addEventListener('DOMContentLoaded', initPreview); -->
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECASMA 首页</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            text-align: center;
+        }
+        .links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        a {
+            text-decoration: none;
+            color: #333;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border-radius: 5px;
+        }
+        a:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>选择所需要的功能</h1>
+    <div class="links">
+        <a href="/admin">管理已录入的数据和模型</a>
+        <a href="/image_process/">数据的提取</a>
+    </div>

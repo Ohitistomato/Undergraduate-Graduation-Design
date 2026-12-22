@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>处理结果</title>
+</head>
+<body>
+{% block content %}
+    <h1>处理结果展示</h1>
+
+    <h2>选择的机器学习模型</h2>
+    <p>分类模型：{{ selected_classification_model.model_name }}</p>
+    <p>回归模型：{{ selected_regression_model.model_name }}</p>
+
+    <h2>预测结果</h2>
+    <p><strong>分类预测（VOCs 类型）：</strong> {{ classification_result }}</p>
+    <p><strong>回归预测（VOCs 浓度）：</strong> {{ regression_result|floatformat:4 }} ppm</p>
+
+    <h2>提取的点位数据</h2>
+    <table border="1" cellspacing="0" cellpadding="5" style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th>X</th>
+                <th>Y</th>
+                <th>R_before</th>
+                <th>G_before</th>
+                <th>B_before</th>
+                <th>R_after</th>
+                <th>G_after</th>
+                <th>B_after</th>
+                <th>R_diff</th>
+                <th>G_diff</th>
+                <th>B_diff</th>
+                <th>Euclidean</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for point in point_values %}
+            <tr>
+                <td>{{ point.x|floatformat:2 }}</td>
+                <td>{{ point.y|floatformat:2 }}</td>
+                <td>{{ point.R_before|floatformat:2 }}</td>
+                <td>{{ point.G_before|floatformat:2 }}</td>
+                <td>{{ point.B_before|floatformat:2 }}</td>
+                <td>{{ point.R_after|floatformat:2 }}</td>
+                <td>{{ point.G_after|floatformat:2 }}</td>
+                <td>{{ point.B_after|floatformat:2 }}</td>
+                <td>{{ point.R_diff|floatformat:2 }}</td>
+                <td>{{ point.G_diff|floatformat:2 }}</td>
+                <td>{{ point.B_diff|floatformat:2 }}</td>
+                <td>{{ point.Euclidean|floatformat:2 }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
+</body>
+</html>
